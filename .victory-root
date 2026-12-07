@@ -1,0 +1,4 @@
+This marker identifies the Pandora source root.
+
+Pandora guards against writing game-derived files below this directory.
+See docs/asset-policy.md.

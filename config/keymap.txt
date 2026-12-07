@@ -1,0 +1,30 @@
+# KEY = PAD_TARGET or a hexadecimal title action ID. A # starts a comment.
+# Left and right mouse buttons supply RT and LT while the cursor is captured.
+
+W = MOVE_UP
+S = MOVE_DOWN
+A = MOVE_LEFT
+D = MOVE_RIGHT
+
+ESC = MENU
+ENTER = A
+BACKSPACE = B
+ARROW_UP = UP
+ARROW_DOWN = DOWN
+ARROW_LEFT = LEFT
+ARROW_RIGHT = RIGHT
+
+LSHIFT = A        # sprint
+SPACE = X         # jump
+R = B             # reload / melee
+F = Y             # enter / leave a vehicle
+Q = LB            # selection wheel
+TAB = LB
+E = RB            # cover / handbrake
+LCTRL = LS        # crouch
+C = LS
+X = RS            # look behind
+H = RS
+M = VIEW          # map
+V = VIEW          # camera
+G = X

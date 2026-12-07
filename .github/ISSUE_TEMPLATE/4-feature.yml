@@ -1,0 +1,15 @@
+name: Feature request
+description: Propose a change to Pandora.
+title: "[enhancement] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. Use neutral descriptions and keep all title names, files and captures local.
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change?
+      description: Describe the current limitation and the behaviour you need.
+    validations:
+      required: true

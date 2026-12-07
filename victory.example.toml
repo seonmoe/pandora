@@ -1,0 +1,25 @@
+# Copy to victory.toml in the working directory, or set VICTORY_CONFIG.
+# Keep title files, caches and persistent data outside the repository.
+# Environment overrides take precedence over settings in this file.
+
+[paths]
+# Folder with your executable and matching package. Override with VICTORY_GAME_DIR.
+game_dir = 'D:\victory-data\game'
+
+# Derived files. Default is %LOCALAPPDATA%\victory\cache, or VICTORY_HOME\cache.
+# Override with VICTORY_CACHE_DIR.
+# cache_dir = 'D:\victory-data\cache'
+
+# Optional backing directory for sparse physical-page pools.
+# VICTORY_FILE_BACKED_PAGES=1 uses this directory or <cache_dir>\physical-pages.
+# Another non-empty value disables file backing.
+# physical_pages_dir = 'D:\victory-data\cache\physical-pages'
+
+# Persistent storage, outside the cache directory.
+# Default is %LOCALAPPDATA%\victory\data, or VICTORY_HOME\data.
+# Override with VICTORY_DATA_DIR.
+# data_dir = 'D:\victory-data\data'
+
+# Optional local inputs for platform tests. VICTORY_TEST_TITLES overrides this
+# with a Windows path list separated by semicolons.
+test_titles = []

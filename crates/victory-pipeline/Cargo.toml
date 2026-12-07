@@ -1,0 +1,20 @@
+[package]
+name = "victory-pipeline"
+description = "Content-addressed conversion cache and converter interface for Pandora."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+victory-core.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

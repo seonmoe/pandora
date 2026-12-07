@@ -1,0 +1,43 @@
+name: Graphics problem
+description: Missing, flickering or corrupted rendering.
+title: "[rendering] "
+labels: [bug, rendering]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Use neutral descriptions and keep all title names, files and captures local.
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: Describe the affected surface or effect and when the problem appears.
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Pandora version or commit
+      description: Use pandora --version or the BUILD line in the F3 panel.
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: CPU, GPU, driver, RAM and Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Play settings
+      description: Include the console profile, resolution, upscaler, frame generation and any overrides.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log excerpt
+      description: |
+        The launcher prints the play log location as Log. Paste only the lines relevant to the problem.
+        Remove title names, identifying paths, proprietary content and personal data.
+    validations:
+      required: true

@@ -1,0 +1,29 @@
+name: Request diagnostic context
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  ask:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'bug') ||
+      contains(github.event.issue.labels.*.name, 'performance')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || '';
+            const excerpt = body.match(/^### Relevant log excerpt\s*\n([\s\S]*?)(?=\n### |$)/m);
+            if (excerpt && excerpt[1].trim() && excerpt[1].trim() !== '_No response_') return;
+            if (/pandora-play-|victory_gpu::|victory_hle::|unhandled exception/i.test(body)) return;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Please include the relevant lines from Pandora's play log. The launcher prints the log path at startup. Remove title names, identifying paths, proprietary content and personal data before posting.",
+            });

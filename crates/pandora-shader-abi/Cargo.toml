@@ -1,0 +1,11 @@
+[package]
+name = "pandora-shader-abi"
+description = "Pandora's native D3D12 descriptor heap layout and shader binding contract."
+version = "0.2.4"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

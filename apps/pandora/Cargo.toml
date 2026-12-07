@@ -1,0 +1,57 @@
+[package]
+name = "pandora"
+description = "Run supported Xbox Series title executables on Windows with Pandora's native D3D12 backend."
+keywords = ["d3d12", "dxil", "graphics", "windows", "x86-64"]
+version = "0.2.4"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pandora-identity.workspace = true
+victory-core.workspace = true
+victory-pe.workspace = true
+victory-loader.workspace = true
+victory-hle.workspace = true
+victory-shader = { workspace = true, features = ["host"] }
+victory-game.workspace = true
+victory-formats.workspace = true
+anyhow.workspace = true
+blake3.workspace = true
+memchr.workspace = true
+clap.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Native launcher dialogs, worker lifetime, and the diagnostic CPU oracle.
+windows-sys = { workspace = true, features = [
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[features]
+# Debug-level logs and the debugging switches (frame capture, stack dumps,
+# the host debug layer, scripted keys). Off in a plain release build.
+diagnostics = [
+    "victory-core/diagnostics",
+    "victory-hle/diagnostics",
+    "victory-loader/diagnostics",
+    "victory-shader/diagnostics",
+]
+# The A/B switches (`VICTORY_AB`) in a build without the rest of diagnostics.
+ab = ["victory-hle/ab"]
+
+[lints]
+workspace = true

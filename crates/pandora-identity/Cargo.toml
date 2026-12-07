@@ -1,0 +1,11 @@
+[package]
+name = "pandora-identity"
+description = "Pandora fingerprints for recognising names in user-supplied title files."
+version = "0.2.4"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
